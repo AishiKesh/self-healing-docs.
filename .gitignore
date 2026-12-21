@@ -1,0 +1,17 @@
+# Virtual environment
+venv/
+.venv/
+
+# Secret API keys
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# VS Code editor settings
+.vscode/
+
+# Generated Phase 2 temporary report
+.doc_sync/staleness_report.json

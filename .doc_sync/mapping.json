@@ -1,0 +1,130 @@
+{
+  "code_chunks": [
+    {
+      "id": "src/build_mapping.py::cosine_similarity",
+      "file": "src/build_mapping.py",
+      "name": "cosine_similarity",
+      "kind": "function",
+      "signature": "def cosine_similarity(vec_a, vec_b)",
+      "docstring": "",
+      "text": "def cosine_similarity(vec_a, vec_b)"
+    },
+    {
+      "id": "src/build_mapping.py::build_code_to_docs_map",
+      "file": "src/build_mapping.py",
+      "name": "build_code_to_docs_map",
+      "kind": "function",
+      "signature": "def build_code_to_docs_map(root_dir, similarity_threshold)",
+      "docstring": "",
+      "text": "def build_code_to_docs_map(root_dir, similarity_threshold)"
+    },
+    {
+      "id": "src/code_parser.py::parse_python_codebase",
+      "file": "src/code_parser.py",
+      "name": "parse_python_codebase",
+      "kind": "function",
+      "signature": "def parse_python_codebase(root_dir)",
+      "docstring": "Walks through Python files and extracts functions/classes as semantic chunks.",
+      "text": "def parse_python_codebase(root_dir)\nWalks through Python files and extracts functions/classes as semantic chunks."
+    },
+    {
+      "id": "src/docs_parser.py::parse_markdown_docs",
+      "file": "src/docs_parser.py",
+      "name": "parse_markdown_docs",
+      "kind": "function",
+      "signature": "def parse_markdown_docs(root_dir)",
+      "docstring": "Splits Markdown files into heading-based sections and extracts code references.",
+      "text": "def parse_markdown_docs(root_dir)\nSplits Markdown files into heading-based sections and extracts code references."
+    },
+    {
+      "id": "src/docs_parser.py::flush_section",
+      "file": "src/docs_parser.py",
+      "name": "flush_section",
+      "kind": "function",
+      "signature": "def flush_section()",
+      "docstring": "",
+      "text": "def flush_section()"
+    }
+  ],
+  "doc_sections": [
+    {
+      "id": "README.md::Self-Healing Technical Documentation",
+      "file": "README.md",
+      "heading_path": "Self-Healing Technical Documentation",
+      "content": "An automated GitHub Action that detects outdated documentation and opens a PR with fixes.",
+      "code_refs": []
+    },
+    {
+      "id": "README.md::Self-Healing Technical Documentation > Codebase Parsing",
+      "file": "README.md",
+      "heading_path": "Self-Healing Technical Documentation > Codebase Parsing",
+      "content": "The `parse_python_codebase` function walks through Python files and extracts functions and classes as semantic chunks.",
+      "code_refs": [
+        "parse_python_codebase"
+      ]
+    },
+    {
+      "id": "README.md::Self-Healing Technical Documentation > Documentation Parsing",
+      "file": "README.md",
+      "heading_path": "Self-Healing Technical Documentation > Documentation Parsing",
+      "content": "The `parse_markdown_docs` function splits Markdown files by heading and collects backticked code references.",
+      "code_refs": [
+        "parse_markdown_docs"
+      ]
+    },
+    {
+      "id": "README.md::Self-Healing Technical Documentation > Mapping & Link Graph",
+      "file": "README.md",
+      "heading_path": "Self-Healing Technical Documentation > Mapping & Link Graph",
+      "content": "`build_code_to_docs_map` connects code chunks to documentation sections using `cosine_similarity` and exact name matching, then saves the graph to `.doc_sync/mapping.json`.",
+      "code_refs": [
+        "build_code_to_docs_map",
+        "cosine_similarity"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "code_id": "src/code_parser.py::parse_python_codebase",
+      "doc_id": "README.md::Self-Healing Technical Documentation > Codebase Parsing",
+      "score": 0.8464,
+      "reason": "both"
+    },
+    {
+      "code_id": "src/docs_parser.py::parse_markdown_docs",
+      "doc_id": "README.md::Self-Healing Technical Documentation > Codebase Parsing",
+      "score": 0.5992,
+      "reason": "semantic_similarity"
+    },
+    {
+      "code_id": "src/code_parser.py::parse_python_codebase",
+      "doc_id": "README.md::Self-Healing Technical Documentation > Documentation Parsing",
+      "score": 0.4561,
+      "reason": "semantic_similarity"
+    },
+    {
+      "code_id": "src/docs_parser.py::parse_markdown_docs",
+      "doc_id": "README.md::Self-Healing Technical Documentation > Documentation Parsing",
+      "score": 0.8016,
+      "reason": "both"
+    },
+    {
+      "code_id": "src/build_mapping.py::cosine_similarity",
+      "doc_id": "README.md::Self-Healing Technical Documentation > Mapping & Link Graph",
+      "score": 0.1917,
+      "reason": "exact_name_match"
+    },
+    {
+      "code_id": "src/build_mapping.py::build_code_to_docs_map",
+      "doc_id": "README.md::Self-Healing Technical Documentation > Mapping & Link Graph",
+      "score": 0.6082,
+      "reason": "both"
+    },
+    {
+      "code_id": "src/docs_parser.py::parse_markdown_docs",
+      "doc_id": "README.md::Self-Healing Technical Documentation > Mapping & Link Graph",
+      "score": 0.465,
+      "reason": "semantic_similarity"
+    }
+  ]
+}
