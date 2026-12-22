@@ -1,0 +1,28 @@
+name: "Self-Healing Technical Documentation"
+description: "Detects stale documentation on PRs, repairs it with an LLM, and opens a fix PR or posts a review comment."
+
+inputs:
+  groq_api_key:
+    description: "Groq API key for LLM verification and repair"
+    required: true
+  github_token:
+    description: "GitHub token with PR and comment permissions"
+    required: true
+  confidence_threshold:
+    description: "Minimum confidence required for auto-fix (high, medium, low)"
+    required: false
+    default: "high"
+  auto_merge:
+    description: "Whether to auto-merge high-confidence doc PRs"
+    required: false
+    default: "false"
+
+outputs:
+  stale_count:
+    description: "Number of stale documentation sections found"
+  fixed_count:
+    description: "Number of auto-fixed documentation sections"
+
+runs:
+  using: "docker"
+  image: "Dockerfile"

@@ -1,0 +1,19 @@
+[
+  {
+    "code_id": "src/build_mapping.py::cosine_similarity",
+    "doc_id": "README.md::Self-Healing Technical Documentation > Mapping & Link Graph",
+    "doc_file": "README.md",
+    "heading_path": "Self-Healing Technical Documentation > Mapping & Link Graph",
+    "mode": "auto_fix",
+    "confidence": "high",
+    "validation": {
+      "passed": true,
+      "accuracy_ok": true,
+      "preservation_ok": true,
+      "style_ok": true,
+      "notes": "All criteria are met: the documentation accurately reflects the code change, preserves existing content, and matches the original style."
+    },
+    "old_doc_content": "`build_code_to_docs_map` connects code chunks to documentation sections using `cosine_similarity` and exact name matching, then saves the graph to `.doc_sync/mapping.json`.",
+    "repaired_doc_content": "`build_code_to_docs_map` connects code chunks to documentation sections using `compute_cosine_score` (which now requires a `metric` argument) and exact name matching, then saves the graph to `.doc_sync/mapping.json`."
+  }
+]

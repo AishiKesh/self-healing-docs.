@@ -1,0 +1,28 @@
+name: Self-Healing Docs
+
+on:
+  pull_request:
+    paths:
+      - "**.py"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  heal-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Self-Healing Docs Action
+        uses: ./
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
+        with:
+          groq_api_key: ${{ secrets.GROQ_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
