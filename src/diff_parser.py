@@ -5,6 +5,13 @@ from pathlib import Path
 
 def get_git_diff(base_ref: str = "HEAD") -> str:
     """Runs git diff and returns the unified diff text."""
+    # Allow Git to run inside GitHub Actions' mounted /github/workspace directory
+    subprocess.run(
+        ["git", "config", "--global", "--add", "safe.directory", "*"],
+        capture_output=True,
+        text=True,
+    )
+
     result = subprocess.run(
         ["git", "diff", "-U3", base_ref],
         capture_output=True,
@@ -15,7 +22,6 @@ def get_git_diff(base_ref: str = "HEAD") -> str:
 
     if result.returncode != 0:
         print(f"   [git diff warning] {result.stderr.strip()}")
-        # Fallback for shallow clones in CI where origin/<base> isn't available
         fallback = subprocess.run(
             ["git", "diff", "-U3", "HEAD~1", "HEAD"],
             capture_output=True,
