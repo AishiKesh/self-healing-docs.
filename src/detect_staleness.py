@@ -47,7 +47,7 @@ Respond strictly in valid JSON with these exact keys:
     return json.loads(response.choices[0].message.content)
 
 
-def run_change_detection(root_dir: str = ".", base_ref: str = "HEAD"):
+def run_change_detection(root_dir: str = ".", base_ref: str = None):
     mapping_path = Path(root_dir) / ".doc_sync" / "mapping.json"
     if not mapping_path.exists():
         print("Error: .doc_sync/mapping.json not found. Run Phase 1 first.")
@@ -57,10 +57,18 @@ def run_change_detection(root_dir: str = ".", base_ref: str = "HEAD"):
     docs_by_id = {d["id"]: d for d in mapping["doc_sections"]}
     links = mapping["links"]
 
-    print("1. Parsing git diff...")
+    # Determine git diff target: PR base branch in GitHub Actions, or HEAD locally
+    if base_ref is None:
+        base_branch = os.environ.get("BASE_BRANCH")
+        if base_branch:
+            base_ref = f"origin/{base_branch}...HEAD"
+        else:
+            base_ref = "HEAD"
+
+    print(f"1. Parsing git diff ({base_ref})...")
     diff_text = get_git_diff(base_ref)
     if not diff_text.strip():
-        print("   No uncommitted changes detected. Make a small edit to a .py file to test.")
+        print("   No changes detected. Make a small edit to a .py file to test.")
         return
 
     changes = parse_git_diff(diff_text)
@@ -72,9 +80,9 @@ def run_change_detection(root_dir: str = ".", base_ref: str = "HEAD"):
     affected_chunks = map_changes_to_code_chunks(changes, mapping)
     print(f"2. Mapped to {len(affected_chunks)} affected code chunk(s).")
 
-    api_key = os.getenv("GROQ_API_KEY")
+    api_key = os.getenv("GROQ_API_KEY") or os.getenv("INPUT_GROQ_API_KEY")
     if not api_key:
-        print("Error: GROQ_API_KEY not found in .env file.")
+        print("Error: GROQ_API_KEY not found in environment or .env file.")
         return
 
     client = Groq(api_key=api_key)
