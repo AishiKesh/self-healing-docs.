@@ -12,6 +12,21 @@ def get_git_diff(base_ref: str = "HEAD") -> str:
         encoding="utf-8",
         errors="ignore",
     )
+
+    if result.returncode != 0:
+        print(f"   [git diff warning] {result.stderr.strip()}")
+        # Fallback for shallow clones in CI where origin/<base> isn't available
+        fallback = subprocess.run(
+            ["git", "diff", "-U3", "HEAD~1", "HEAD"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="ignore",
+        )
+        if fallback.returncode == 0 and fallback.stdout.strip():
+            print("   [git diff] Fell back to HEAD~1...HEAD")
+            return fallback.stdout
+
     return result.stdout
 
 
