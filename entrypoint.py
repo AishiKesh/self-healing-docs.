@@ -4,8 +4,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
-from detect_staleness import run_change_detection
-from repair_docs import run_doc_repair
+from src.detect_staleness import run_change_detection
+from src.repair_docs import run_doc_repair
 from src.apply_and_pr import run_pr_workflow
 
 
