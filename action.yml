@@ -16,6 +16,22 @@ inputs:
     description: "Whether to auto-merge high-confidence doc PRs"
     required: false
     default: "false"
+  docs_dir:
+    description: "Folder containing documentation files"
+    required: false
+    default: "docs"
+  src_dir:
+    description: "Root folder containing source code files"
+    required: false
+    default: "."
+  base_branch:
+    description: "Base branch to diff PR changes against (leave empty to auto-detect)"
+    required: false
+    default: ""
+  file_extensions:
+    description: "Comma-separated code file extensions to scan (e.g. .py,.js)"
+    required: false
+    default: ".py"
 
 outputs:
   stale_count:
