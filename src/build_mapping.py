@@ -44,7 +44,7 @@ def build_code_to_docs_map(root_dir: str = ".", similarity_threshold: float = 0.
                 name_lower in doc_refs_lower
                 or f"{name_lower}(" in doc_lower
             )
-            score = cosine_similarity(doc_embeddings[i], code_embeddings[j])
+            score = compute_cosine_score(doc_embeddings[i], code_embeddings[j], "cosine")
 
             if exact_match or score >= similarity_threshold:
                 reason = "both" if (exact_match and score >= similarity_threshold) else (
