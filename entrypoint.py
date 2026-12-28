@@ -15,14 +15,24 @@ def main():
     if os.getenv("INPUT_GROQ_API_KEY"):
         os.environ["GROQ_API_KEY"] = os.environ["INPUT_GROQ_API_KEY"]
 
+    # Read optional layout inputs from action.yml
+    docs_dir = os.getenv("INPUT_DOCS_DIR") or "docs"
+    src_dir = os.getenv("INPUT_SRC_DIR") or "."
+    base_branch = os.getenv("INPUT_BASE_BRANCH") or os.getenv("BASE_BRANCH")
+    extensions_raw = os.getenv("INPUT_FILE_EXTENSIONS") or ".py"
+    file_extensions = [ext.strip() for ext in extensions_raw.split(",") if ext.strip()]
+
+    # Make them available to helper scripts
+    os.environ["DOCS_DIR"] = docs_dir
+    os.environ["SRC_DIR"] = src_dir
+    os.environ["FILE_EXTENSIONS"] = ",".join(file_extensions)
+
     # Auto-build mapping.json on the first run for any new repository
     mapping_path = Path(".doc_sync/mapping.json")
     if not mapping_path.exists():
+        print(f"=== Running Phase 1: Building Initial Mapping (src={src_dir}, docs={docs_dir}) ===")
         build_code_to_docs_map(src_dir)
-        print("=== Running Phase 1: Building Initial Mapping ===")
-        build_mapping(".")
 
-    base_branch = os.getenv("BASE_BRANCH")
     base_ref = f"origin/{base_branch}...HEAD" if base_branch else "HEAD"
 
     print("\n=== Running Phase 2: Change Detection ===")
