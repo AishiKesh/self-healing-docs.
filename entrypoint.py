@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
-from src.build_mapping import build_mapping
+from src.build_mapping import build_code_to_docs_map
 from src.detect_staleness import run_change_detection
 from src.repair_docs import run_doc_repair
 from src.apply_and_pr import run_pr_workflow
