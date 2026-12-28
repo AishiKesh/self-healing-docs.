@@ -18,6 +18,7 @@ def main():
     # Auto-build mapping.json on the first run for any new repository
     mapping_path = Path(".doc_sync/mapping.json")
     if not mapping_path.exists():
+        build_code_to_docs_map(src_dir)
         print("=== Running Phase 1: Building Initial Mapping ===")
         build_mapping(".")
 
