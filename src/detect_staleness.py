@@ -47,7 +47,7 @@ Respond strictly in valid JSON with these exact keys:
     return json.loads(response.choices[0].message.content)
 
 
-def run_change_detection(root_dir: str = ".", base_ref: str = None):
+def run_change_detection(root_dir: str = ".", base_ref: str = None, max_links_per_chunk: int = 10):
     mapping_path = Path(root_dir) / ".doc_sync" / "mapping.json"
     if not mapping_path.exists():
         print("Error: .doc_sync/mapping.json not found. Run Phase 1 first.")
@@ -92,7 +92,19 @@ def run_change_detection(root_dir: str = ".", base_ref: str = None):
     print("3. Checking suspect doc sections with LLM...")
     for chunk_change in affected_chunks:
         code_id = chunk_change["code_id"]
-        suspect_links = [lnk for lnk in links if lnk["code_id"] == code_id]
+
+        # Filter out changelog files and cap at the top N highest-scoring links
+        suspect_links = [
+            lnk for lnk in links
+            if lnk["code_id"] == code_id
+            and (doc := docs_by_id.get(lnk["doc_id"]))
+            and "changelog" not in doc["file"].lower()
+        ]
+        suspect_links = sorted(
+            suspect_links,
+            key=lambda x: x.get("score", 0),
+            reverse=True,
+        )[:max_links_per_chunk]
 
         for lnk in suspect_links:
             doc_id = lnk["doc_id"]
