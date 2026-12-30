@@ -12,7 +12,7 @@ DEFAULT_MODEL = "openai/gpt-oss-120b"
 def generate_targeted_correction(
     client: Groq,
     finding: dict,
-    model: str =llama-3.1-8b-instant,
+    model: str ="llama-3.1-8b-instant",
 ) -> str:
     """Step 1: Rewrites only the stale parts while preserving style and accurate text."""
     prompt = f"""You are a precise technical documentation editor.
