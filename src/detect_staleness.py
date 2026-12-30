@@ -13,7 +13,7 @@ def verify_staleness_with_llm(
     client: Groq,
     code_change: dict,
     doc_section: dict,
-    model: str = "llama-3.1-8b-instant",
+    model: str = "qwen/qwen3.8-27b",
 ) -> dict:
     """Asks the LLM whether a doc section is now outdated given a code change."""
     prompt = f"""You are a senior technical documentation reviewer.
