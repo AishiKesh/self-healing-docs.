@@ -13,7 +13,7 @@ def verify_staleness_with_llm(
     client: Groq,
     code_change: dict,
     doc_section: dict,
-    model: str = "openai/gpt-oss-120b",
+    model: str = "llama-3.1-8b-instant",
 ) -> dict:
     """Asks the LLM whether a doc section is now outdated given a code change."""
     prompt = f"""You are a senior technical documentation reviewer.
