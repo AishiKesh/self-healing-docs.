@@ -6,13 +6,13 @@ from groq import Groq
 
 load_dotenv()
 
-DEFAULT_MODEL = "openai/gpt-oss-120b"
+DEFAULT_MODEL = "qwen/qwen3.8-27b"
 
 
 def generate_targeted_correction(
     client: Groq,
     finding: dict,
-    model: str ="llama-3.1-8b-instant",
+    model: str =DEFAULT_MODEL,
 ) -> str:
     """Step 1: Rewrites only the stale parts while preserving style and accurate text."""
     prompt = f"""You are a precise technical documentation editor.
